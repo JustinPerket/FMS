@@ -33,23 +33,34 @@ subroutine GET_GRID_CELL_AREA_SG_(component, tile, cellarea, domain)
 
   allocate(cellarea8(size(cellarea,1),size(cellarea,2)))
 
+  call mpp_error(NOTE, 'JP HERE1: GET_GRID_CELL_AREA_SG_')   ! JP TMP DEBUG
+
   select case(grid_version)
   case(VERSION_GEOLON_T,VERSION_X_T)
+   
+     call mpp_error(NOTE, 'JP HERE2: case(VERSION_GEOLON_T,VERSION_X_T)')   ! JP TMP DEBUG
+
      if (.not. grid_spec_exists) then
         call mpp_error(FATAL, 'grid2_mod(get_grid_cell_area_SG): grid_spec does not exist')
      end if
      select case(trim(component))
      case('LND')
+        call mpp_error(NOTE, 'JP HERE3: case(LND)')   ! JP TMP DEBUG
         call read_data(gridfileobj, 'AREA_LND_CELL', cellarea8)
      case('ATM','OCN')
+         call mpp_error(NOTE, 'JP HERE4: case(ATM,OCN)')   ! JP TMP DEBUG
         call read_data(gridfileobj, 'AREA_'//trim(uppercase(component)),cellarea8)
      case default
+        call mpp_error(NOTE, 'JP HERE5: case default')   ! JP TMP DEBUG
         call mpp_error(FATAL, module_name//'/get_grid_cell_area'//&
              'Illegal component name "'//trim(component)//'": must be one of ATM, LND, or OCN')
      end select
      ! convert area to m2
+     
      cellarea = real( cellarea8*4.0_r8_kind*PI*RADIUS**2, FMS_MOS_KIND_)
   case(VERSION_OCN_MOSAIC_FILE, VERSION_GRIDFILES)
+
+     call mpp_error(NOTE, 'JP HERE6: case(VERSION_OCN_MOSAIC_FILE, VERSION_GRIDFILES)')   ! JP TMP DEBUG
      if (present(domain)) then
         call mpp_get_compute_domain(domain,xsize=nlon,ysize=nlat)
      else
@@ -58,9 +69,12 @@ subroutine GET_GRID_CELL_AREA_SG_(component, tile, cellarea, domain)
      allocate(glonb(nlon+1,nlat+1),glatb(nlon+1,nlat+1))
      call get_grid_cell_vertices(component, tile, glonb, glatb, domain)
      if (great_circle_algorithm) then
+        call mpp_error(NOTE, 'JP HERE7: great_circle_algorithm')   ! JP TMP DEBUG
         call calc_mosaic_grid_great_circle_area(glonb*PI/180.0_r8_kind, glatb*PI/180_r8_kind, cellarea8)
         cellarea=real(cellarea8,FMS_MOS_KIND_)
      else
+        call mpp_error(NOTE, 'JP HERE8: no great_circle_algorithm')   ! JP TMP DEBUG
+
         call calc_mosaic_grid_area(glonb*PI/180.0_r8_kind, glatb*PI/180_r8_kind, cellarea8)
         cellarea=real(cellarea8,FMS_MOS_KIND_)
      end if

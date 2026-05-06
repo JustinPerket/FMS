@@ -16,5 +16,13 @@
  * You should have received a copy of the GNU Lesser General Public
  * License along with FMS.  If not, see <http://www.gnu.org/licenses/>.
  **********************************************************************/
+// #define RADIUS        (6371000.)
+
+#ifdef GFS_CONSTANTS
+#define RADIUS        (6371200.)
+#else 
 #define RADIUS        (6371000.)
+#endif
+
+
 #define STRING        255

@@ -106,7 +106,7 @@ void get_grid_area_ug(const int *npts, const double *lon, const double *lat, dou
   nv = 4;
 
   /* JP TMP DEBUG */
-  printf("\nJP C HERE1: get_grid_area_ug\n");
+  // printf("\nJP C HERE1: get_grid_area_ug\n");
 
   for(l=0; l<nl; l++) {
       x_in[0] = lon[l*nv];

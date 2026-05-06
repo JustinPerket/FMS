@@ -119,8 +119,14 @@ subroutine GET_GRID_COMP_AREA_SG_(component,tile,area,domain)
 
   allocate(area8(size(area,1),size(area,2)))
 
+
+  call mpp_error(NOTE, 'JP GCA HERE1: GET_GRID_COMP_AREA_SG_')   ! JP TMP DEBUG
+
+
   select case (grid_version   )
   case(VERSION_GEOLON_T,VERSION_X_T)
+
+     call mpp_error(NOTE, 'JP GCA HERE2: case(VERSION_GEOLON_T,VERSION_X_T)')   ! JP TMP DEBUG
      if (.not. grid_spec_exists) then
         call mpp_error(FATAL, 'grid2_mod(get_grid_comp_area_SG): grid_spec does not exist')
      end if
@@ -134,12 +140,16 @@ subroutine GET_GRID_COMP_AREA_SG_(component,tile,area,domain)
         area = real(area8*rmask, FMS_MOS_KIND_)
         deallocate(rmask)
      case('LND')
+        call mpp_error(NOTE, 'JP GCA HERE3: LND')   ! JP TMP DEBUG
         call read_data(gridfileobj,'AREA_LND',area8)
      case default
         call mpp_error(FATAL, module_name//'/get_grid_comp_area'//&
              'Illegal component name "'//trim(component)//'": must be one of ATM, LND, or OCN')
      end select
   case(VERSION_OCN_MOSAIC_FILE, VERSION_GRIDFILES) ! mosaic gridspec
+
+     call mpp_error(NOTE, 'JP GCA HERE4: case(VERSION_OCN_MOSAIC_FILE, VERSION_GRIDFILES)')   ! JP TMP DEBUG
+
      select case (component)
      case ('ATM')
         ! just read the grid cell area and return
@@ -147,6 +157,9 @@ subroutine GET_GRID_COMP_AREA_SG_(component,tile,area,domain)
         area = real(area8, FMS_MOS_KIND_)
         return
      case ('LND')
+
+        call mpp_error(NOTE, 'JP GCA HERE5: case(LND)')   ! JP TMP DEBUG
+
         xgrid_name = 'aXl_file'
         if (.not. grid_spec_exists) then
            call mpp_error(FATAL, 'grid2_mod(get_grid_comp_area_SG): grid_spec does not exist')
@@ -264,6 +277,8 @@ subroutine GET_GRID_COMP_AREA_SG_(component,tile,area,domain)
   end select ! version
   ! convert area to m2
   area = real(area8*4.0_r8_kind*PI*RADIUS**2, FMS_MOS_KIND_)
+
+  write(*,*) 'JP GCA HERE9: RADIUS=', RADIUS  ! JP TMP DEBUG
 
   deallocate(area8)
 

@@ -305,7 +305,7 @@ double poly_area(const double x[], const double y[], int n)
 
 
   /* JP TMP DEBUG */
-  printf("\nJP C HERE2: poly_area. RADIUS=%g\n", RADIUS);
+  // printf("\nJP C HERE2: poly_area. RADIUS=%g\n", RADIUS);
 
   for (i=0;i<n;i++) {
     int ip = (i+1) % n;

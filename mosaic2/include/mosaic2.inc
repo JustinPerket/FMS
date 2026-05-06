@@ -105,7 +105,7 @@
 
      ! get_grid_area only accepts double precision data
      call get_grid_area( nlon, nlat, real(lon,r8_kind), real(lat,r8_kind), area_r8)
-     call mpp_error(FATAL, 'JP HERE9: CALC_MOSAIC_GRID_AREA_')   ! JP TMP DEBUG
+     !call mpp_error(FATAL, 'JP HERE9: CALC_MOSAIC_GRID_AREA_')   ! JP TMP DEBUG
 
      area=real(area_r8,FMS_MOS_KIND_)
 
